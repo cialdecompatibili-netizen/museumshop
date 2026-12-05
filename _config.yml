@@ -93,6 +93,11 @@ collections:
   progetti:
     output: true
     permalink: /progetti/:name/
+  # enciclopedia -> schede enciclopediche (cartella _enciclopedia/), stile blog ma separata
+  # dal blog vero (_posts/): usa lo stesso layout di lista (vedi lista-enciclopedia.html).
+  enciclopedia:
+    output: true
+    permalink: /enciclopedia/:name/
 
 # _pages/ contiene le pagine del sito (il tema non le vede se non e' elencata qui).
 include:
