@@ -97,7 +97,8 @@ collections:
   # dal blog vero (_posts/): usa lo stesso layout di lista (vedi lista-enciclopedia.html).
   enciclopedia:
     output: true
-    permalink: /enciclopedia/:name/
+    # ENCICLOPEDIA: :title (e non :name) toglie il prefisso data dal nome file. L'admin scrive comunque `permalink:` esplicito nel front matter.
+    permalink: /enciclopedia/:title/
 
 # _pages/ contiene le pagine del sito (il tema non le vede se non e' elencata qui).
 include:
@@ -149,6 +150,19 @@ defaults:
       comments: true
       share: true
       related: true
+  # BEGIN ENCICLOPEDIA-DEFAULTS: front matter automatico delle voci (cartella _enciclopedia/). Niente related/commenti: quelli leggono i post del blog.
+  # RIMOZIONE: cancellare questo blocco (le voci tornano a dipendere dal layout scritto in ogni file).
+  - scope:
+      path: ""
+      type: enciclopedia
+    values:
+      layout: single
+      author_profile: false
+      read_time: true
+      share: true
+      related: false
+      comments: false
+  # END ENCICLOPEDIA-DEFAULTS
   - scope:
       path: "_pages"
       type: pages

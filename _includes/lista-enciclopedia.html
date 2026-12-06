@@ -19,6 +19,10 @@ Uso: {% include lista-enciclopedia.html %} nella pagina _pages/enciclopedia.md
 {%- endif -%}
 {%- assign voci_l = site.enciclopedia | where: "lang", page.lang -%}
 {%- if page.lang == nil -%}{%- assign voci_l = site.enciclopedia | where_exp: "v", "v.lang == nil" -%}{%- endif -%}
+{%- comment -%} ORDINE: alfabetico per titolo (le voci sono un'enciclopedia, non un diario). RIMOZIONE: cancellare la riga sort. {%- endcomment -%}
+{%- assign voci_l = voci_l | sort: "title" -%}
+{%- comment -%} FILTRO PER VOCE: elenco delle voci (categorie) presenti, per le pillole. Se ce n'e' una sola le pillole non compaiono. {%- endcomment -%}
+{%- assign voci_nomi = voci_l | map: "voce" | compact | uniq | sort -%}
 {%- assign n = voci_l | size -%}
 <style>
 #page-title{display:none}
@@ -44,6 +48,13 @@ Uso: {% include lista-enciclopedia.html %} nella pagina _pages/enciclopedia.md
 .cl-meta{font-size:.78rem;color:#8a929e}
 .cl-more{align-self:flex-start;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cl-acc)}
 .cl-empty{padding:2.5rem 0;color:var(--cl-mute)}
+/* BEGIN ENCICLOPEDIA-PILLOLE: filtro per voce. RIMOZIONE: cancellare questo blocco CSS, il <div class="cl-pills"> e lo <script> in fondo. */
+.cl-item[hidden]{display:none}
+.cl-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 .2rem}
+.cl-pill{font:inherit;font-size:.82rem;padding:.4rem .9rem;border:1px solid var(--cl-line);border-radius:999px;background:#fff;color:var(--cl-ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.cl-pill:hover{border-color:var(--cl-acc)}
+.cl-pill.is-on{background:var(--cl-acc);border-color:var(--cl-acc);color:#fff}
+/* END ENCICLOPEDIA-PILLOLE */
 @media(max-width:700px){.cl-item{flex-direction:column;gap:0}.cl-img{flex:none;width:100%;min-height:0;aspect-ratio:16/10}.cl-body{padding:1rem}}
 </style>
 
@@ -54,18 +65,26 @@ Uso: {% include lista-enciclopedia.html %} nella pagina _pages/enciclopedia.md
     <span class="cl-count">{{ n }} {% if n == 1 %}{{ t_one }}{% else %}{{ t_many }}{% endif %}</span>
   </header>
 
+  {%- if voci_nomi.size > 1 %}
+  <div class="cl-pills" role="group" aria-label="Filtra per voce">
+    <button type="button" class="cl-pill is-on" data-voce="">{% if L == "en" %}All{% else %}Tutte{% endif %}</button>
+    {%- for nm in voci_nomi %}<button type="button" class="cl-pill" data-voce="{{ nm | escape }}">{{ nm }}</button>{% endfor %}
+  </div>
+  {%- endif %}
+
   {%- if n == 0 %}
   <p class="cl-empty">{{ t_empty }}</p>
   {%- else %}
   <ul class="cl-list" data-pg data-pg-item="li.cl-item" data-per="{{ site.per_page | default: 20 }}">
     {%- for v in voci_l -%}
     {%- assign m = v.date | date: "%-m" | minus: 1 -%}
-    <li class="cl-item">
+    <li class="cl-item" data-voce="{{ v.voce | escape }}">
       <a class="cl-img" href="{{ v.url | relative_url }}" tabindex="-1" aria-hidden="true">{% if v.header.teaser %}<img src="{{ v.header.teaser | relative_url }}" alt="" loading="lazy">{% endif %}</a>
       <div class="cl-body">
         {%- if v.voce %}<span class="cl-kick">{{ v.voce }}</span>{% endif %}
         <a class="cl-title" href="{{ v.url | relative_url }}">{{ v.title }}</a>
-        <div class="cl-ex">{{ v.excerpt | strip_html | strip_newlines | truncate: 220 }}</div>
+        {%- comment -%} DESCRIZIONE: l'admin scrive `description:`, le voci scritte a mano usano `excerpt:`: vale la prima che c'e'. {%- endcomment -%}
+        <div class="cl-ex">{{ v.description | default: v.excerpt | strip_html | strip_newlines | truncate: 220 }}</div>
         <div class="cl-meta">{% if L == "en" %}{{ mesi[m] }} {{ v.date | date: "%-d, %Y" }}{% else %}{{ v.date | date: "%-d" }} {{ mesi[m] }} {{ v.date | date: "%Y" }}{% endif %} · {{ v.content | number_of_words | divided_by: 200 | plus: 1 }} {{ t_min }}</div>
         <a class="cl-more" href="{{ v.url | relative_url }}">{{ t_read }} &rarr;</a>
       </div>
@@ -74,3 +93,20 @@ Uso: {% include lista-enciclopedia.html %} nella pagina _pages/enciclopedia.md
   </ul>
   {%- endif %}
 </div>
+
+{%- comment -%} BEGIN ENCICLOPEDIA-PILLOLE (script): nasconde le voci con l'attributo hidden e avvisa la paginazione (assets/js/paginazione.js, vedi CLAUDE.md "FILTRI"). {%- endcomment -%}
+<script>
+(function(){
+  var box=document.querySelector('.cl-list'), pills=document.querySelectorAll('.cl-pill');
+  if(!box||!pills.length)return;
+  pills.forEach(function(p){
+    p.addEventListener('click',function(){
+      var v=p.getAttribute('data-voce');
+      pills.forEach(function(x){x.classList.toggle('is-on',x===p);});
+      box.querySelectorAll('.cl-item').forEach(function(li){li.hidden=!!v&&li.getAttribute('data-voce')!==v;});
+      if(window.PgLista)window.PgLista.refresh(box,true); /* ricalcola le pagine solo sulle voci visibili */
+    });
+  });
+})();
+</script>
+{%- comment -%} END ENCICLOPEDIA-PILLOLE {%- endcomment -%}

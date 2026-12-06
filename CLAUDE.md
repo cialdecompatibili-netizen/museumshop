@@ -127,3 +127,11 @@ Tutto da Desktop Commander sul PC di Mirco, con Python. Il connettore GitHub non
 - Si ferma se la repo ha modifiche non committate (foto_sito fa `git add -A`): committarle o usare `--forza`. Se la foto manca non pubblica nulla e lo dice. Opzioni: `--no-foto`, `--no-push`, `--no-api` (watcher Chrome).
 - La foto va online subito: guardarla DOPO su `assets/images/prodotti/<id>.webp` o sul sito e rifarla con `foto_sito.py --repo . --ids <id> --extra "..."` se non va. Dare a Mirco solo l'URL online della categoria e del prodotto.
 - Copia del template: l'originale e' `Desktop\gemini_auto\core\prodotto.py`; se si corregge uno, allineare l'altro.
+
+## Enciclopedia (06/12/2026)
+- Collezione separata dal blog: cartella `_enciclopedia/` (collection in _config.yml, permalink /enciclopedia/<titolo>/), lista in `_includes/lista-enciclopedia.html` usata da `_pages/enciclopedia.md`. Le voci NON compaiono nel blog.
+- Front matter di una voce: title, description (o excerpt), voce (categoria: genera le pillole filtro nella lista), date, permalink, lang. Default automatici in _config.yml (blocco ENCICLOPEDIA-DEFAULTS).
+- Admin: pannello "Enciclopedia" nel menu, e' admin/js/collezioni.js (voce `enciclopedia` in C, flag `voce:true`): elenco con ricerca, nuova/modifica/elimina, campo Voce, Visualizza. Le righe specifiche sono marcate con il commento ENCICLOPEDIA: cancellandole il pannello sparisce e collezioni.js torna a servizi/progetti.
+- Lista: ordine alfabetico per titolo, pillole per voce (compaiono se le voci sono almeno 2; usano hidden + PgLista.refresh). Rimozione: blocchi ENCICLOPEDIA-PILLOLE nell'include.
+- Dopo ogni modifica a collezioni.js alzare il `?v=` in admin/index.html e lanciare `node automation/test_admin.js`.
+- Da fare: versione EN (en/_enciclopedia + en/enciclopedia.md; l'include gia' ha i testi EN), voci vere (oggi ce n'e' una di esempio, natura-morta).

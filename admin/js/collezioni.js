@@ -2,13 +2,17 @@
 // Dopo ogni modifica incrementa il ?v= del suo <script> in admin/index.html (cache del browser) e prova con `node automation/test_admin.js` (nessun errore di avvio, categorie visibili). Regole generali: CLAUDE.md / docs/ERRORI_NOTI.md.
 // QUI: pannelli Servizi e Progetti. La configurazione sta nell'oggetto C (cartella, nome, campo di ordinamento). Una nuova collection = nuova voce in C + `collections:` in _config.yml + un layout/lista (ex-lista.html).
 // Pannelli Servizi e Progetti (collection _servizi / _progetti). Stessa logica di Prodotti, ma generica.
+// ENCICLOPEDIA: terza voce di C (`voce:true`). Differenze rispetto a servizi/progetti, tutte marcate 'ENCICLOPEDIA' qui sotto: campo Voce (categoria), niente 'Mostra in home',
+// colonna Voce nell'elenco, nuovo file con date + permalink espliciti, link 'Visualizza' che usa il permalink vero. RIMOZIONE: cancellare le righe 'ENCICLOPEDIA' (e la voce in C/st).
 // Usa le funzioni globali di index.html: tok, ghGet, ghPut, dec, showMsg, startDeployPolling, REPO.
 (function(){
 const C={
   servizi:{dir:'_servizi',nome:'Servizio',plur:'Servizi',icon:'🛠',ord:'ordine',ordLabel:'Ordine (1 = primo)'},
-  progetti:{dir:'_progetti',nome:'Progetto',plur:'Progetti',icon:'🏗',ord:'importance',ordLabel:'Importanza (1 = primo)'}
+  progetti:{dir:'_progetti',nome:'Progetto',plur:'Progetti',icon:'🏗',ord:'importance',ordLabel:'Importanza (1 = primo)'},
+  // ENCICLOPEDIA: cartella _enciclopedia/ (collection in _config.yml). `ord` e' facoltativo: vuoto = ordine alfabetico nell'elenco admin e nel sito.
+  enciclopedia:{dir:'_enciclopedia',nome:'Voce',plur:'Enciclopedia',icon:'📚',ord:'ordine',ordLabel:'Ordine (facoltativo, vuoto = alfabetico)',voce:true,gruppo:'Enciclopedia'}
 };
-const st={servizi:{path:null},progetti:{path:null}};
+const st={servizi:{path:null},progetti:{path:null},enciclopedia:{path:null}}; // ENCICLOPEDIA: stato dell'editor
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
 const slug=t=>t.toLowerCase().replace(/[àáâ]/g,'a').replace(/[èéê]/g,'e').replace(/[ìí]/g,'i').replace(/[òó]/g,'o').replace(/[ùú]/g,'u').replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-');
@@ -28,8 +32,9 @@ function build(k){
       <div class="field"><label>Titolo *</label><input type="text" id="c-${k}-title"></div>
       <div class="grid2">
         <div class="field"><label>${c.ordLabel}</label><input type="number" id="c-${k}-ord" placeholder="1"></div>
-        <div class="field"><label>Mostra in home</label><select id="c-${k}-home"><option value="true">Sì</option><option value="false">No</option></select></div>
+        <div class="field"${c.voce?' style="display:none"':''}><label>Mostra in home</label><select id="c-${k}-home"><option value="true">Sì</option><option value="false">No</option></select></div>
       </div>
+      ${c.voce?`<div class="field"><label>Voce (categoria) <span class="hint" style="display:inline">es. Pittura, Scultura: serve ai filtri nella pagina Enciclopedia</span></label><input type="text" id="c-${k}-voce"></div>`:''}
       <div class="field"><label>Descrizione breve <span class="hint" style="display:inline">mostrata nella card in home</span></label><input type="text" id="c-${k}-desc"></div>
       <div class="field"><label>Titolo SEO <span class="hint" style="display:inline">titolo per Google, max 60 caratteri</span></label><input type="text" id="c-${k}-seot"></div>
       <div class="field"><label>Descrizione SEO <span class="hint" style="display:inline">testo sotto il titolo su Google, max 155 caratteri</span></label><input type="text" id="c-${k}-seod"></div>
@@ -45,9 +50,10 @@ function build(k){
 function init(){
   const main=document.querySelector('main.main'); if(!main)return;
   const shop=[...document.querySelectorAll('.nav-label')].find(e=>e.textContent.trim()==='Impostazioni');
-  let nav='<div class="nav-label">Servizi e lavori svolti</div>';
+  let nav='',gr=''; // ENCICLOPEDIA: etichetta di gruppo nel menu (prima era una sola fissa)
   for(const k in C){
     main.insertAdjacentHTML('beforeend',build(k));
+    if((C[k].gruppo||'Servizi e lavori svolti')!==gr){gr=C[k].gruppo||'Servizi e lavori svolti';nav+=`<div class="nav-label">${gr}</div>`;}
     nav+=`<button class="nav-item" onclick="collShow('${k}',this)"><span class="icon">${C[k].icon}</span>${C[k].plur}</button>`;
   }
   if(shop)shop.insertAdjacentHTML('beforebegin',nav);
@@ -74,18 +80,18 @@ window.collCarica=async function(k){
       const r=await ghGet(f.path), d=await r.json(), raw=dec(d.content).replace(/\r\n/g,'\n');
       const fm=(raw.match(/^---\n([\s\S]+?)\n---/)||[])[1]||'';
       const g=n=>{const x=fm.match(new RegExp('^'+n+':[ \\t]*"?(.*?)"?[ \\t]*$','m'));return x?x[1].replace(/\\"/g,'"'):'';};
-      return {f,nome,title:g('title')||nome,foto:g('foto'),ord:parseInt(g(C[k].ord))||99,home:g('in_home')!=='false'};
+      return {f,nome,title:g('title')||nome,foto:g('foto'),ord:parseInt(g(C[k].ord))||99,home:g('in_home')!=='false',voce:g('voce'),perm:g('permalink')};
     }catch(e){return {f,nome,title:nome,foto:'',ord:99,home:true};}
   }));
   rows.sort((a,b)=>a.ord-b.ord||a.title.localeCompare(b.title));
   const h=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   const L=window.FOTOLIB;
   el.innerHTML=`<input type="search" class="wp-search" placeholder="Cerca ${C[k].plur.toLowerCase()}" oninput="collFiltra(this)">
-  <table class="wp-list"><thead><tr><th class="wp-th"></th><th>Titolo</th><th>${k==='servizi'?'Ordine':'Importanza'}</th><th>In home</th></tr></thead><tbody>`+
+  <table class="wp-list"><thead><tr><th class="wp-th"></th><th>Titolo</th><th>${k==='servizi'?'Ordine':C[k].voce?'Voce':'Importanza'}</th>${C[k].voce?'':'<th>In home</th>'}</tr></thead><tbody>`+
   rows.map(x=>`<tr data-q="${h((x.title+' '+x.nome).toLowerCase())}"><td class="wp-th"><div>${x.foto&&L?`<img loading="lazy" alt="" src="${L.url(x.foto)}">`:''}</div></td>
     <td><a class="wp-t" onclick="collModifica('${k}','${x.f.path}')">${h(x.title)}</a>
-    <div class="wp-ra"><a onclick="collModifica('${k}','${x.f.path}')">Modifica</a> | <a class="del" onclick="collElimina('${k}','${x.f.path}','${x.f.sha}')">Elimina</a> | <a href="${base}${k}/${x.nome}/" target="_blank" rel="noopener">Visualizza</a></div></td>
-    <td class="wp-n">${x.ord===99?'–':x.ord}</td><td class="wp-n">${x.home?'Sì':'No'}</td></tr>`).join('')+
+    <div class="wp-ra"><a onclick="collModifica('${k}','${x.f.path}')">Modifica</a> | <a class="del" onclick="collElimina('${k}','${x.f.path}','${x.f.sha}')">Elimina</a> | <a href="${x.perm?base+x.perm.replace(/^\//,''):base+k+'/'+x.nome+'/'}" target="_blank" rel="noopener">Visualizza</a></div></td>
+    <td class="wp-n">${C[k].voce?h(x.voce||'–'):(x.ord===99?'–':x.ord)}</td>${C[k].voce?'':`<td class="wp-n">${x.home?'Sì':'No'}</td>`}</tr>`).join('')+
   `</tbody></table><div class="hint" style="margin-top:8px">${rows.length} ${rows.length===1?C[k].nome.toLowerCase():C[k].plur.toLowerCase()}</div>`;
 };
 window.collFiltra=function(inp){
@@ -102,7 +108,7 @@ function vista(k,titolo){
   showMsg(`c-${k}-msg`,'',''); window.scrollTo({top:0,behavior:'smooth'});
 }
 window.collNuovo=function(k){
-  ['title','ord','desc','seot','seod','faq','corpo'].forEach(f=>$(`c-${k}-${f}`).value=''); $(`c-${k}-home`).value='true'; ['fkw','foto','chips'].forEach(x=>{if($(`c-${k}-${x}`))$(`c-${k}-${x}`).value='';});
+  ['title','ord','desc','seot','seod','faq','corpo'].forEach(f=>$(`c-${k}-${f}`).value=''); $(`c-${k}-home`).value='true'; ['fkw','foto','chips','voce'].forEach(x=>{if($(`c-${k}-${x}`))$(`c-${k}-${x}`).value='';});
   st[k].path=null; vista(k,'Nuovo '+C[k].nome.toLowerCase());
 };
 window.collModifica=async function(k,path){
@@ -113,7 +119,7 @@ window.collModifica=async function(k,path){
   $(`c-${k}-title`).value=m.title||''; $(`c-${k}-ord`).value=m[C[k].ord]||'';
   $(`c-${k}-home`).value=m.in_home==='false'?'false':'true';
   $(`c-${k}-desc`).value=m.description||m.excerpt||''; $(`c-${k}-corpo`).value=fm[2].trim();
-  $(`c-${k}-seot`).value=m.seo_title||''; $(`c-${k}-seod`).value=m.seo_description||''; if($(`c-${k}-fkw`))$(`c-${k}-fkw`).value=m.focus_keyword||''; if($(`c-${k}-foto`))$(`c-${k}-foto`).value=m.foto||''; if($(`c-${k}-chips`)){let ch=[];try{ch=JSON.parse(m.chips||'[]');}catch(x){} $(`c-${k}-chips`).value=ch.join(', ');}
+  $(`c-${k}-seot`).value=m.seo_title||''; if($(`c-${k}-voce`))$(`c-${k}-voce`).value=m.voce||''; // ENCICLOPEDIA $(`c-${k}-seod`).value=m.seo_description||''; if($(`c-${k}-fkw`))$(`c-${k}-fkw`).value=m.focus_keyword||''; if($(`c-${k}-foto`))$(`c-${k}-foto`).value=m.foto||''; if($(`c-${k}-chips`)){let ch=[];try{ch=JSON.parse(m.chips||'[]');}catch(x){} $(`c-${k}-chips`).value=ch.join(', ');}
   {const fq=[],re=/^[ \t]+-[ \t]+q:[ \t]*"(.*)"[ \t]*\n[ \t]+a:[ \t]*"(.*)"[ \t]*$/gm;let z;while((z=re.exec(fm[1]))){fq.push(z[1].replace(/\\"/g,'"')+' | '+z[2].replace(/\\"/g,'"'));} $(`c-${k}-faq`).value=fq.join('\n');}
   st[k].path=path; vista(k,'Modifica '+C[k].nome.toLowerCase());
 };
@@ -124,15 +130,18 @@ window.collSalva=async function(k){
   const ord=$(`c-${k}-ord`).value.trim()||'99', home=$(`c-${k}-home`).value, desc=$(`c-${k}-desc`).value.trim(), corpo=$(`c-${k}-corpo`).value.trim();
   const seot=$(`c-${k}-seot`).value.trim(), seod=$(`c-${k}-seod`).value.trim(), faqT=$(`c-${k}-faq`).value, fkw=($(`c-${k}-fkw`)?$(`c-${k}-fkw`).value.trim():''), foto=($(`c-${k}-foto`)?$(`c-${k}-foto`).value.trim():''), chips=($(`c-${k}-chips`)?$(`c-${k}-chips`).value.split(',').map(s=>s.trim()).filter(Boolean):[]);
   const path=st[k].path||`${c.dir}/${slug(titolo)}.md`;
+  const voce=($(`c-${k}-voce`)?$(`c-${k}-voce`).value.trim():''); // ENCICLOPEDIA
   let sha,extra=[];
   if(st[k].path){ // modifica: tengo gli altri campi del frontmatter (date, categories, ecc.)
     const r=await ghGet(path); if(r.ok){const d=await r.json(); sha=d.sha;
       const fm=dec(d.content).replace(/\r\n/g,'\n').match(/^---\n([\s\S]+?)\n---/);
-      if(fm){let inFaq=false;extra=fm[1].split('\n').filter(l=>{if(/^faq:/.test(l)){inFaq=true;return false;} if(inFaq&&/^\s/.test(l))return false; inFaq=false; return !/^(title|description|seo_title|seo_description|focus_keyword|foto|chips|ordine|importance|in_home|layout):/.test(l);});}}
+      if(fm){let inFaq=false;extra=fm[1].split('\n').filter(l=>{if(/^faq:/.test(l)){inFaq=true;return false;} if(inFaq&&/^\s/.test(l))return false; inFaq=false; return !/^(title|description|seo_title|seo_description|focus_keyword|foto|chips|voce|ordine|importance|in_home|layout):/.test(l);});}}
   }
   if(!st[k].path&&k==='servizi')extra=['categories:','  - servizi'];
+  // ENCICLOPEDIA: nuova voce = date e permalink espliciti (il nome file non ha il prefisso data, cosi' l'indirizzo e' /enciclopedia/<titolo>/ senza sorprese)
+  if(!st[k].path&&c.voce)extra=[`date: ${new Date().toISOString().slice(0,10)}`,`permalink: /${c.dir.replace(/^_/,'')}/${slug(titolo)}/`,'lang: it'];
   const faqL=faqT.split('\n').map(s=>s.trim()).filter(s=>s.includes('|')).map(s=>{const i=s.indexOf('|');return `  - q: "${esc(s.slice(0,i).trim())}"\n    a: "${esc(s.slice(i+1).trim())}"`;});
-  const md=['---','layout: single',`title: "${esc(titolo)}"`,`description: "${esc(desc)}"`,...(seot?[`seo_title: "${esc(seot)}"`]:[]),...(seod?[`seo_description: "${esc(seod)}"`]:[]),...(fkw?[`focus_keyword: "${esc(fkw)}"`]:[]),...(foto?[`foto: "${esc(foto)}"`]:[]),...(chips.length?[`chips: [${chips.map(x=>`"${esc(x)}"`).join(', ')}]`]:[]),`${c.ord}: ${ord}`,`in_home: ${home}`,...(faqL.length?['faq:',...faqL]:[]),...extra,'---',corpo,''].join('\n');
+  const md=['---','layout: single',`title: "${esc(titolo)}"`,`description: "${esc(desc)}"`,...(seot?[`seo_title: "${esc(seot)}"`]:[]),...(seod?[`seo_description: "${esc(seod)}"`]:[]),...(voce?[`voce: "${esc(voce)}"`]:[]),...(fkw?[`focus_keyword: "${esc(fkw)}"`]:[]),...(foto?[`foto: "${esc(foto)}"`]:[]),...(chips.length?[`chips: [${chips.map(x=>`"${esc(x)}"`).join(', ')}]`]:[]),`${c.ord}: ${ord}`,`in_home: ${home}`,...(faqL.length?['faq:',...faqL]:[]),...extra,'---',corpo,''].join('\n');
   showMsg(msg,'⏳ Salvataggio...','');
   const res=await ghPut(path,`${c.nome}: ${titolo}`,md,sha);
   if(res.ok){showMsg(msg,`✅ ${c.nome} salvato!`,'ok');startDeployPolling();st[k].path=path;}
