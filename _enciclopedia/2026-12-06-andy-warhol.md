@@ -4,7 +4,7 @@ title: "Andy Warhol"
 date: 2026-12-06
 permalink: /enciclopedia/andy-warhol/
 lang: it
-voce: Arte contemporanea
+voce: Arte Contemporanea
 excerpt: "Artista statunitense, figura centrale della Pop Art."
 ---
 
