@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Eugene Delacroix"
+title: "Eugène Delacroix"
 date: 2026-12-06
 permalink: /enciclopedia/eugene-delacroix/
 lang: it

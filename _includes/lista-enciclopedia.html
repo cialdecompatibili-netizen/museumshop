@@ -67,8 +67,9 @@ Uso: {% include lista-enciclopedia.html %} nella pagina _pages/enciclopedia.md
 
   {%- if voci_nomi.size > 1 %}
   <div class="cl-pills" role="group" aria-label="Filtra per voce">
-    <button type="button" class="cl-pill is-on" data-voce="">{% if L == "en" %}All{% else %}Tutte{% endif %}</button>
-    {%- for nm in voci_nomi %}<button type="button" class="cl-pill" data-voce="{{ nm | escape }}">{{ nm }}</button>{% endfor %}
+    <button type="button" class="cl-pill is-on" data-voce="">{% if L == "en" %}All{% else %}Tutte{% endif %} ({{ n }})</button>
+    {%- comment -%} CONTEGGIO AUTOMATICO: numero di voci per categoria, calcolato da Jekyll. RIMOZIONE: togliere la parte tra parentesi. {%- endcomment -%}
+    {%- for nm in voci_nomi %}<button type="button" class="cl-pill" data-voce="{{ nm | escape }}">{{ nm }} ({{ voci_l | where: "voce", nm | size }})</button>{% endfor %}
   </div>
   {%- endif %}
 
