@@ -32,13 +32,16 @@ Uso: {% include lista-enciclopedia.html %} nella pagina _pages/enciclopedia.md
 .cl-h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,4.2vw,3rem);font-weight:500;line-height:1.1;margin:0 0 .7rem}
 .cl-desc{font-size:1.05rem;line-height:1.7;color:var(--cl-mute);max-width:46rem;margin:0 0 .8rem}
 .cl-count{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cl-acc)}
-.cl-list{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-direction:column;gap:.3rem}
-.cl-item{position:relative;display:flex;gap:1.5rem;align-items:stretch;padding:0;overflow:hidden;background:#fff;border:1px solid var(--cl-line);border-radius:14px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.cl-list{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-direction:column;gap:.35rem}
+.cl-item{position:relative;display:flex;gap:1rem;align-items:stretch;padding:0;overflow:hidden;background:#fff;border:1px solid var(--cl-line);border-radius:10px;transition:border-color .25s,box-shadow .25s,transform .25s}
 .cl-item:hover,.cl-item:focus-within{border-color:var(--cl-acc);box-shadow:0 0 0 1px var(--cl-acc),0 0 18px 2px color-mix(in srgb,var(--cl-acc) 45%,transparent),0 8px 24px rgba(30,40,80,.12);transform:translateY(-1px)}
-.cl-img{position:relative;flex:0 0 clamp(240px,38%,400px);min-height:200px;overflow:hidden;background:#ece8e1}
+.cl-img{position:relative;flex:0 0 clamp(120px,18%,200px);min-height:90px;overflow:hidden;background:#ece8e1}
+/* COMPATTO: card basse, immagine piccola; senza immagine (classe cl-noimg) il riquadro sparisce. RIMOZIONE: tornare a flex:0 0 clamp(240px,38%,400px);min-height:200px e togliere le regole cl-noimg. */
+.cl-noimg .cl-img{display:none}
+.cl-noimg .cl-body{padding-left:1.2rem}
 .cl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .cl-item:hover .cl-img img{transform:scale(1.04)}
-.cl-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:1rem 1.4rem 1rem 0}
+.cl-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.15rem;padding:.55rem 1.1rem .55rem 0}
 .cl-title::after{content:"";position:absolute;inset:0;z-index:1}
 .cl-more{position:relative;z-index:2}
 .cl-kick{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cl-acc)}
@@ -79,7 +82,7 @@ Uso: {% include lista-enciclopedia.html %} nella pagina _pages/enciclopedia.md
   <ul class="cl-list" data-pg data-pg-item="li.cl-item" data-per="{{ site.per_page | default: 20 }}">
     {%- for v in voci_l -%}
     {%- assign m = v.date | date: "%-m" | minus: 1 -%}
-    <li class="cl-item" data-voce="{{ v.voce | escape }}">
+    <li class="cl-item{% unless v.header.teaser %} cl-noimg{% endunless %}" data-voce="{{ v.voce | escape }}">
       <a class="cl-img" href="{{ v.url | relative_url }}" tabindex="-1" aria-hidden="true">{% if v.header.teaser %}<img src="{{ v.header.teaser | relative_url }}" alt="" loading="lazy">{% endif %}</a>
       <div class="cl-body">
         {%- if v.voce %}<span class="cl-kick">{{ v.voce }}</span>{% endif %}
