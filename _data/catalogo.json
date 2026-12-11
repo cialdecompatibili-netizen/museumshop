@@ -470,5 +470,44 @@
       }
     }
   ],
-  "prodotti": []
+  "prodotti": [
+    {
+      "tipo": "digitale",
+      "id": "poster-grande-onda-hokusai",
+      "nome": "Poster digitale La grande onda (Hokusai)",
+      "categoria": "poster-digitali",
+      "prezzo_centesimi": 69000,
+      "descrizione": "La Grande Onda di Kanagawa di Hokusai in versione digitale, da stampare dove preferisci.",
+      "descrizione_completa": "La Grande Onda di Kanagawa (1831 circa) di Katsushika Hokusai, icona dell'ukiyo-e giapponese.\nFile digitale da scaricare e stampare a casa o in copisteria, per dare un tocco d'arte alle tue pareti.\nPrezzo una tantum, senza spedizione.",
+      "immagine": "",
+      "icona": "",
+      "visibile": true,
+      "tr": {
+        "en": {
+          "nome": "Digital poster The Great Wave (Hokusai)",
+          "descrizione": "Hokusai's Great Wave off Kanagawa as a digital file, ready to print wherever you prefer.",
+          "descrizione_completa": "The Great Wave off Kanagawa (c. 1831) by Katsushika Hokusai, an icon of Japanese ukiyo-e.\nDigital file to download and print at home or at a print shop, to bring a touch of art to your walls.\nOne-off price, no shipping."
+        }
+      }
+    },
+    {
+      "tipo": "fisico",
+      "id": "stampa-grande-onda-hokusai-a3",
+      "nome": "Stampa fine art La grande onda (Hokusai) A3",
+      "categoria": "stampe-d-arte",
+      "prezzo_centesimi": 249000,
+      "descrizione": "Riproduzione su carta fine art del capolavoro di Hokusai, formato A3, pronta da incorniciare.",
+      "descrizione_completa": "Riproduzione de La Grande Onda di Kanagawa di Katsushika Hokusai su carta fine art, formato A3.\nPronta da incorniciare: un'idea regalo per chi ama l'arte giapponese.",
+      "immagine": "",
+      "icona": "",
+      "visibile": true,
+      "tr": {
+        "en": {
+          "nome": "Fine art print The Great Wave (Hokusai) A3",
+          "descrizione": "Fine art paper reproduction of Hokusai's masterpiece, A3 size, ready to frame.",
+          "descrizione_completa": "Reproduction of The Great Wave off Kanagawa by Katsushika Hokusai on fine art paper, A3 size.\nReady to frame: a gift idea for lovers of Japanese art."
+        }
+      }
+    }
+  ]
 }
