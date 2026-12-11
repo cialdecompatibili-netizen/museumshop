@@ -54,13 +54,13 @@ Gli stili stanno qui dentro in <style> con !important perche' devono vincere sul
 <aside class="ps" aria-label="Barra laterale">
   <button type="button" class="ps-search" onclick="var t=document.querySelector('.search__toggle');if(t){t.click();}">Cerca nel Blog <span aria-hidden="true">&#128269;</span></button>
 
-  {%- if sb.foto != blank %}
+  {%- comment -%} Riquadro presentazione: compare se c e foto OPPURE testo (data/sidebar.yml). La foto e opzionale. {%- endcomment -%}{%- if sb.foto != blank or sb.testo != blank %}
   <section class="ps-card ps-about">
-    <img src="{{ sb.foto | relative_url }}" alt="{{ sb.titolo | escape }}" loading="lazy">
+    {%- if sb.foto != blank %}<img src="{{ sb.foto | relative_url }}" alt="{{ sb.titolo | escape }}" loading="lazy">{% endif %}
     <div class="ps-about-body">
       <h2>{{ sb.titolo }}</h2>
       {%- if sb.testo != blank %}<p>{{ sb.testo }}</p>{% endif %}
-      <a class="ps-link" href="{{ '/azienda/' | relative_url }}">Chi siamo</a>
+      <a class="ps-link" href="{{ '/negozio/' | relative_url }}">Vai al negozio</a>
     </div>
   </section>
   {%- endif %}
