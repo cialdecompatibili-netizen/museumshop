@@ -3,42 +3,36 @@
     "id": "hero",
     "nome": "Hero",
     "enabled": true,
-    "html": "<div class=\"gc\"><section class=\"ent-hero\"><div class=\"gc-wrap gc-hero-in\"><div><p class=\"gc-eyebrow\">Il tuo settore, in due parole</p><h1 class=\"gc-h1\">Dì in una riga cosa fai, <em>senza giri di parole.</em></h1><p class=\"gc-lead\">Racconta in due righe chi sei, che problema risolvi e per chi. Scrivila come la diresti a voce a un cliente: semplice e diretta.</p><div class=\"gc-act\"><a class=\"gc-btn gc-btn-a\" href=\"__BASEURL__/contatti/\">Scrivici</a><a class=\"gc-btn gc-btn-o\" href=\"__BASEURL__/servizi/\">Vedi cosa facciamo</a></div></div><div class=\"ent-cycle\"><div><b>Ci racconti cosa ti serve</b><span>Senza impegno, anche solo per capire da dove partire</span></div><div><b>Ti proponiamo una soluzione</b><span>Chiara, con tempi e costi detti prima</span></div><div><b>Ci mettiamo al lavoro</b><span>Ti aggiorniamo a ogni passaggio</span></div><div><b>Consegna e assistenza</b><span>Restiamo a disposizione anche dopo</span></div></div></div></section></div>"
+    "html": "<div class=\"gc\"><section class=\"ent-hero\"><div class=\"gc-wrap gc-hero-in\"><div><p class=\"gc-eyebrow\">Museum Shop</p><h1 class=\"gc-h1\">L&#39;arte dei grandi maestri, <em>da portare a casa.</em></h1><p class=\"gc-lead\">Stampe, poster, gadget e regali ispirati ai capolavori di ogni epoca, dalla Preistoria all&#39;arte contemporanea. In pi&ugrave;, un&#39;enciclopedia d&#39;arte da sfogliare.</p><div class=\"gc-act\"><a class=\"gc-btn gc-btn-a\" href=\"__BASEURL__/negozio/\">Entra nello shop</a><a class=\"gc-btn gc-btn-o\" href=\"__BASEURL__/enciclopedia/\">Sfoglia l&#39;enciclopedia</a></div></div><div class=\"ent-cycle\"><div><b>Per epoca e movimento</b><span>Dall&#39;Antico Egitto al Barocco, dall&#39;Impressionismo alla Pop Art</span></div><div><b>Per tipo di oggetto</b><span>Stampe, poster, tazze, tote bag, puzzle, gioielli</span></div><div><b>Idee regalo</b><span>Per chi ama l&#39;arte, la storia e i bei oggetti</span></div><div><b>Enciclopedia d&#39;arte</b><span>Voci su artisti e movimenti, da leggere con calma</span></div></div></div></section></div>"
   },
   {
-    "id": "contesto",
-    "nome": "Il contesto",
+    "id": "epoche",
+    "nome": "Per epoca",
     "enabled": true,
-    "html": "<div class=\"gc\"><section class=\"gc-sec\" id=\"contesto\"><div class=\"gc-wrap\"><p class=\"gc-eyebrow\">Qualche numero</p><h2 class=\"gc-h2\">Perché è un tema che conta</h2><p class=\"gc-lead\">Una frase che spiega il contesto, con un dato vero e la sua fonte. Se non ne hai, togli questa fascia.</p><div class=\"ent-stats\"><div><b>00</b><span>Dato da inserire</span></div><div><b>00</b><span>Dato da inserire</span></div><div><b>00</b><span>Dato da inserire</span></div></div><p class=\"ent-src\">Fonte: scrivi da dove arriva il dato.</p></div></section></div>"
+    "html": "<div class=\"gc\"><section class=\"gc-sec gc-soft\" id=\"epoche\"><div class=\"gc-wrap\"><p class=\"gc-eyebrow\">Sfoglia per epoca</p><h2 class=\"gc-h2\">Ogni periodo ha il suo stile</h2><p class=\"gc-lead\">Scegli il periodo che ami e trova gli oggetti ispirati ai suoi capolavori.</p><div class=\"gc-plat ent-4\"><div class=\"gc-pl ent-pl\"><span class=\"n\">01</span><b>Antichit&agrave;</b><ul><li>Antico Egitto</li><li>Antica Grecia</li><li>Antica Roma</li><li>Mesopotamia e Vicino Oriente Antico</li></ul></div><div class=\"gc-pl ent-pl\"><span class=\"n\">02</span><b>Dal Medioevo al Barocco</b><ul><li>Medioevo</li><li>Rinascimento</li><li>Barocco</li><li>Arte islamica</li></ul></div><div class=\"gc-pl ent-pl\"><span class=\"n\">03</span><b>Ottocento e Novecento</b><ul><li>Romanticismo e Neoclassicismo</li><li>Impressionismo</li><li>Art Nouveau e Liberty</li><li>Surrealismo</li></ul></div><div class=\"gc-pl ent-pl\"><span class=\"n\">04</span><b>Contemporanea e pop</b><ul><li>Arte moderna del Novecento</li><li>Arte contemporanea</li><li>Pop Art e Street Art</li><li>Futurismo</li></ul></div></div><p style=\"margin-top:1.6rem\"><a class=\"gc-link\" href=\"__BASEURL__/negozio/\">Vedi tutte le categorie</a></p></div></section></div>"
   },
   {
-    "id": "servizi",
-    "nome": "Servizi",
+    "id": "oggetti",
+    "nome": "Per oggetto",
     "enabled": true,
-    "html": "<div class=\"gc\"><section class=\"gc-sec gc-soft\" id=\"servizi\"><div class=\"gc-wrap\"><p class=\"gc-eyebrow\">Cosa facciamo</p><h2 class=\"gc-h2\">Come possiamo darti una mano</h2><div class=\"gc-plat ent-4\"><div class=\"gc-pl ent-pl\"><span class=\"n\">01</span><b>Il servizio principale</b><ul><li>Cosa comprende</li><li>A chi è utile</li><li>Cosa ottieni</li></ul></div><div class=\"gc-pl ent-pl\"><span class=\"n\">02</span><b>Un secondo servizio</b><ul><li>Cosa comprende</li><li>A chi è utile</li><li>Cosa ottieni</li></ul></div><div class=\"gc-pl ent-pl\"><span class=\"n\">03</span><b>Un terzo servizio</b><ul><li>Cosa comprende</li><li>A chi è utile</li><li>Cosa ottieni</li></ul></div><div class=\"gc-pl ent-pl\"><span class=\"n\">04</span><b>Un quarto servizio</b><ul><li>Cosa comprende</li><li>A chi è utile</li><li>Cosa ottieni</li></ul></div></div><p style=\"margin-top:1.6rem\"><a class=\"gc-link\" href=\"__BASEURL__/servizi/\">Guarda tutti i servizi</a></p></div></section></div>"
+    "html": "<div class=\"gc\"><section class=\"gc-sec\" id=\"oggetti\"><div class=\"gc-wrap\"><p class=\"gc-eyebrow\">Cosa trovi</p><h2 class=\"gc-h2\">Arte per ogni occasione</h2><div class=\"gc-plat ent-4\"><div class=\"gc-pl ent-pl\"><b>Da appendere</b><ul><li>Stampe d&#39;arte</li><li>Poster digitali</li><li>Tele e quadri su tela</li></ul></div><div class=\"gc-pl ent-pl\"><b>Per la casa</b><ul><li>Tazze e accessori casa</li><li>Puzzle d&#39;arte</li><li>Calendari e agende</li></ul></div><div class=\"gc-pl ent-pl\"><b>Da indossare</b><ul><li>Abbigliamento arte</li><li>Borse e tote bag</li><li>Gioielli ispirati all&#39;arte</li><li>Sciarpe e foulard</li></ul></div><div class=\"gc-pl ent-pl\"><b>Da regalare</b><ul><li>Idee regalo</li><li>Cartoline da collezione</li><li>Cartoleria e libri</li><li>Giochi e kit creativi per bambini</li></ul></div></div></div></section></div>"
   },
   {
-    "id": "perchi",
-    "nome": "Per chi",
+    "id": "enciclopedia",
+    "nome": "Enciclopedia",
     "enabled": true,
-    "html": "<div class=\"gc\"><section class=\"gc-sec\" id=\"perchi\"><div class=\"gc-wrap\"><p class=\"gc-eyebrow\">A chi ci rivolgiamo</p><h2 class=\"gc-h2\">Chi si trova bene con noi</h2><div class=\"gc-plat ent-4\"><div class=\"gc-pl ent-pl\"><b>Privati</b><ul><li>Una situazione in cui ci cercano spesso</li><li>Una richiesta tipica</li></ul></div><div class=\"gc-pl ent-pl\"><b>Professionisti</b><ul><li>Una situazione in cui ci cercano spesso</li><li>Una richiesta tipica</li></ul></div><div class=\"gc-pl ent-pl\"><b>Piccole aziende</b><ul><li>Una situazione in cui ci cercano spesso</li><li>Una richiesta tipica</li></ul></div><div class=\"gc-pl ent-pl\"><b>Enti e associazioni</b><ul><li>Una situazione in cui ci cercano spesso</li><li>Una richiesta tipica</li></ul></div></div></div></section></div>"
-  },
-  {
-    "id": "metodo",
-    "nome": "Come lavoriamo",
-    "enabled": true,
-    "html": "<div class=\"gc\"><section class=\"gc-sec gc-soft\" id=\"metodo\"><div class=\"gc-wrap\"><p class=\"gc-eyebrow\">Come lavoriamo</p><h2 class=\"gc-h2\">Dalla prima chiamata alla consegna</h2><div class=\"gc-plat ent-4\"><div class=\"gc-pl\"><span class=\"n\">01</span><b>Ci parliamo</b><p>Ascoltiamo cosa ti serve, senza impegno.</p></div><div class=\"gc-pl\"><span class=\"n\">02</span><b>Ti facciamo una proposta</b><p>Tempi e costi chiari, prima di iniziare.</p></div><div class=\"gc-pl\"><span class=\"n\">03</span><b>Ci mettiamo al lavoro</b><p>Ti teniamo aggiornato a ogni passaggio.</p></div><div class=\"gc-pl\"><span class=\"n\">04</span><b>Consegniamo e restiamo a disposizione</b><p>Se dopo serve qualcosa, ci trovi.</p></div></div></div></section></div>"
+    "html": "<div class=\"gc\"><section class=\"gc-sec gc-soft\" id=\"enciclopedia\"><div class=\"gc-wrap\"><div class=\"gc-2c\"><div><p class=\"gc-eyebrow\">Enciclopedia</p><h2 class=\"gc-h2\">Conosci l&#39;arte prima di scegliere</h2><p class=\"gc-lead\">Schede su artisti e movimenti, organizzate per categoria, con ricerca. Una collezione a parte dal blog, per approfondire.</p><a class=\"gc-btn gc-btn-k\" href=\"__BASEURL__/enciclopedia/\">Apri l&#39;enciclopedia</a></div><div class=\"gc-pl\"><span class=\"n\">SITO GEMELLO</span><b>Galleria Arte</b><p>Quadri, stampe, fotografia e sculture di arte moderna e contemporanea.</p><a class=\"gc-link\" href=\"https://artgallery.ipermark.com\">Visita Galleria Arte</a></div></div></div></section></div>"
   },
   {
     "id": "avvisi",
     "nome": "Blog",
     "enabled": true,
-    "html": "<div class=\"gc\"><section class=\"gc-sec\" id=\"avvisi\"><div class=\"gc-wrap gc-2c\"><div><p class=\"gc-eyebrow\">Dal blog</p><h2 class=\"gc-h2\">Cose che ti possono servire</h2><p class=\"gc-lead\">Guide brevi e novità, scritte in modo semplice.</p><a class=\"gc-btn gc-btn-k\" href=\"__BASEURL__/blog/\">Vai al blog</a></div><div class=\"gc-pl\"><span class=\"n\">ULTIMO ARTICOLO</span><b>Il titolo del tuo ultimo articolo</b><p>Due righe per far venire voglia di leggerlo.</p></div></div></section></div>"
+    "html": "<div class=\"gc\"><section class=\"gc-sec\" id=\"avvisi\"><div class=\"gc-wrap gc-2c\"><div><p class=\"gc-eyebrow\">Dal blog</p><h2 class=\"gc-h2\">Storie dal mondo dell&#39;arte</h2><p class=\"gc-lead\">Articoli e curiosit&agrave; su opere, artisti e idee regalo.</p><a class=\"gc-btn gc-btn-k\" href=\"__BASEURL__/blog/\">Vai al blog</a></div><div class=\"gc-pl\"><span class=\"n\">NEL BLOG</span><b>Opere, artisti, movimenti</b><p>Letture brevi per scoprire l&#39;arte da cui nascono i nostri prodotti.</p></div></div></section></div>"
   },
   {
     "id": "contatti",
     "nome": "Contatti",
     "enabled": true,
-    "html": "<div class=\"gc\"><section class=\"gc-sec gc-dark\" id=\"contatti\"><div class=\"gc-wrap\"><p class=\"gc-eyebrow\">Contatti</p><h2 class=\"gc-h2\">Scriviamoci</h2><p class=\"gc-lead\">Raccontaci di cosa hai bisogno, ti rispondiamo appena possibile.</p><a class=\"gc-btn\" href=\"__BASEURL__/contatti/\">Scrivici</a></div></section></div>"
+    "html": "<div class=\"gc\"><section class=\"gc-sec gc-dark\" id=\"contatti\"><div class=\"gc-wrap\"><p class=\"gc-eyebrow\">Contatti</p><h2 class=\"gc-h2\">Hai una domanda?</h2><p class=\"gc-lead\">Scrivici per informazioni sui prodotti o per un&#39;idea regalo: ti rispondiamo appena possibile.</p><a class=\"gc-btn\" href=\"__BASEURL__/contatti/\">Scrivici</a></div></section></div>"
   }
 ]
